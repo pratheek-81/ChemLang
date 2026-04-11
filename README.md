@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # ChemLang 🧪
 
 A domain-specific language (DSL) for chemistry with a modern web interface. ChemLang simplifies chemistry calculations and equations by providing an intuitive set of commands for molecular mass computation, equation balancing, and element information retrieval.
@@ -281,3 +282,7 @@ ChemLang - A modern chemistry DSL for the web
 ---
 
 **Enjoy using ChemLang! 🎉**
+=======
+# ChemLang
+Chemical Language Compiler
+>>>>>>> 3b1fe0ec44a359f34a7ae133c14708839e45cf25
