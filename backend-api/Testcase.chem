@@ -1,0 +1,55 @@
+MASS H2O;
+
+cd backend
+win_flex lexer.l
+win_bison -d -o parser.tab.c parser.y
+gcc lex.yy.c parser.tab.c main.c chem_utils.c cJSON.c -o build/chemlang.exe -lm
+./build/chemlang.exe
+
+✅ MASS — 3 + 3 + 3
+✅ EASY (3)
+MASS H2O;
+MASS CO2;
+MASS NaCl;
+
+✅ MEDIUM (3)
+MASS C6H12O6;
+MASS CaCO3;
+MASS H2SO4;
+
+✅ HARD (3)
+MASS (NH4)2SO4;
+MASS K4[Fe(CN)6];
+MASS CuSO4·5H2O;
+
+✅ BALANCE — 3 + 3 + 3
+✅ EASY (3)
+BALANCE H2 + O2 -> H2O;
+BALANCE N2 + H2 -> NH3;
+BALANCE Na + Cl2 -> NaCl;
+
+✅ MEDIUM (3)
+BALANCE C3H8 + O2 -> CO2 + H2O;
+BALANCE Fe + O2 -> Fe2O3;
+BALANCE Ca(OH)2 + HCl -> CaCl2 + H2O;
+
+✅ HARD (3)
+BALANCE Al2(SO4)3 + Ca(OH)2 -> Al(OH)3 + CaSO4;
+BALANCE (NH4)2Cr2O7 -> Cr2O3 + N2 + H2O;
+BALANCE K4[Fe(CN)6] + KMnO4 + H2SO4 -> KHSO4 + Fe2(SO4)3 + MnSO4 + HNO3 + CO2 + H2O;
+
+✅ FIND ELEMENT WHERE — 3 + 3 + 3
+✅ EASY (3)
+FIND element WHERE H;
+FIND element WHERE O;
+FIND element WHERE Na;
+
+✅ MEDIUM (3)
+FIND element WHERE Ca;
+FIND element WHERE Fe;
+FIND element WHERE Cl;
+
+✅ HARD (3)
+FIND element WHERE Hg;
+FIND element WHERE Xe;
+FIND element WHERE U;

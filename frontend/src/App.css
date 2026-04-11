@@ -1,0 +1,192 @@
+/* Title styling */
+h1 {
+  font-size: 2.5rem;
+  margin: 2rem 0 1.5rem;
+  text-align: center;
+  font-weight: 700;
+
+  /* Gradient text */
+  background: linear-gradient(90deg, #00b8ff, #5a67d8);
+
+  /* Standard property for compatibility */
+  background-clip: text;
+
+  /* Vendor prefix for WebKit browsers (Chrome, Safari) */
+  -webkit-background-clip: text;
+
+  -webkit-text-fill-color: transparent; /* necessary for gradient text */
+  letter-spacing: -0.03em;
+}
+
+/* Main container */
+.compiler-container {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: stretch;
+  gap: 1.5rem;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 1.5rem;
+  width: 95%;
+  max-width: 1600px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  margin: 2rem auto;
+}
+
+.compiler-container:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+}
+
+/* Input panel (left) */
+.input-panel {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 1rem;
+}
+
+/* Textarea styling */
+.input-panel textarea {
+  width: 100%;
+  min-height: 550px;
+  resize: vertical;
+  padding: 1.25rem;
+  border-radius: 12px;
+  border: 1px solid #d0d5dd;
+  background: #fcfcfc;
+  color: #1a1a1a;
+  font-size: 1rem;
+  font-family: 'JetBrains Mono', monospace;
+  line-height: 1.5;
+  transition: border 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.input-panel textarea:focus {
+  outline: none;
+  border: 1px solid #5a67d8;
+  background: #ffffff;
+  box-shadow: 0 0 8px rgba(90, 103, 216, 0.3);
+}
+
+/* Run button */
+.input-panel button {
+  align-self: flex-end;
+  padding: 0.75rem 2rem;
+  background: linear-gradient(90deg, #5a67d8, #00b8ff);
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #ffffff;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.input-panel button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(90, 103, 216, 0.3);
+  background: linear-gradient(90deg, #6b7280, #00b8ff);
+}
+
+.input-panel button:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+/* Output panel (right) */
+.output-panel {
+  flex: 1;
+  background: #f4f6f8;
+  border-radius: 12px;
+  padding: 1.25rem;
+  border: 1px solid #d0d5dd;
+  max-height: 550px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.output-panel::before {
+  content: "📤 Output";
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #5a67d8;
+  margin-bottom: 0.75rem;
+  opacity: 0.85;
+}
+
+.output-panel pre {
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.95rem;
+  color: #1a1a1a;
+  flex: 1;
+  margin: 0;
+}
+
+/* Scrollbar styling */
+.output-panel::-webkit-scrollbar {
+  width: 10px;
+}
+
+.output-panel::-webkit-scrollbar-thumb {
+  background: #b0b8c1;
+  border-radius: 5px;
+}
+
+.output-panel::-webkit-scrollbar-thumb:hover {
+  background: #8b95a1;
+}
+
+.output-panel::-webkit-scrollbar-track {
+  background: #f0f2f5;
+}
+
+/* Title styling */
+h1 {
+  font-size: 2.5rem;
+  margin: 2rem 0 1.5rem;
+  text-align: center;
+  font-weight: 700;
+  background: linear-gradient(90deg, #00b8ff, #5a67d8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: -0.03em;
+}
+
+/* Responsive layout */
+@media (max-width: 1024px) {
+  .compiler-container {
+    flex-direction: column;
+    width: 95%;
+    padding: 1rem;
+  }
+
+  .input-panel,
+  .output-panel {
+    width: 100%;
+  }
+
+  .input-panel button {
+    width: 100%;
+    padding: 0.75rem;
+  }
+
+  .input-panel textarea {
+    min-height: 350px;
+  }
+}
+
+@media (max-width: 640px) {
+  h1 {
+    font-size: 2rem;
+  }
+
+  .compiler-container {
+    margin: 1rem auto;
+  }
+}
